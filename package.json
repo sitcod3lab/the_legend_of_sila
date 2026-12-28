@@ -1,0 +1,13 @@
+{
+  "name": "the-legend-of-sila",
+  "version": "1.0.0",
+  "description": "A first-person ninja game based on THE LEGEND OF SILA story. Survive the Five Trials.",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "dev": "python3 -m http.server 8000"
+  },
+  "keywords": ["game", "ninja", "first-person", "html5", "canvas"],
+  "author": "Vibe Code",
+  "license": "MIT"
+}
