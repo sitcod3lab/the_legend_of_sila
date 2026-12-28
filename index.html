@@ -3,51 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>THE LEGEND OF SILA</title>
+    <title>THE LEGEND OF SILA: NEON SHINOBI</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: #000; overflow: hidden; font-family: 'Courier New', monospace; }
+        body { background: #0C0C24; overflow: hidden; font-family: 'Courier New', monospace; }
         #game { display: block; }
         #hud {
-            position: fixed; top: 20px; left: 20px; color: #0f0;
-            font-size: 14px; text-shadow: 0 0 5px #0f0; pointer-events: none;
+            position: fixed; top: 20px; left: 20px; color: #58D8D8;
+            font-size: 14px; text-shadow: 0 0 8px #58D8D8; pointer-events: none;
         }
         #trial {
-            position: fixed; top: 20px; right: 20px; color: #f00;
-            font-size: 18px; text-shadow: 0 0 10px #f00; pointer-events: none;
+            position: fixed; top: 20px; right: 20px; color: #7B3FBF;
+            font-size: 18px; text-shadow: 0 0 10px #7B3FBF; pointer-events: none;
             text-align: right;
         }
         #crosshair {
             position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            color: #0f0; font-size: 20px; pointer-events: none;
+            color: #88E8E8; font-size: 20px; pointer-events: none;
+            text-shadow: 0 0 10px #58D8D8;
+        }
+        #mochi {
+            position: fixed; bottom: 30px; left: 30px; width: 48px; height: 48px;
+            pointer-events: none;
+        }
+        #mochi .body {
+            width: 36px; height: 36px; background: #FFFFFF; border-radius: 50%;
+            margin: 6px; box-shadow: 0 0 15px rgba(255,255,255,0.6);
+            position: relative; animation: float 3s ease-in-out infinite;
+        }
+        #mochi .mask {
+            position: absolute; top: 12px; left: 0; width: 36px; height: 8px;
+            background: #0C0C24;
+        }
+        #mochi .eye1, #mochi .eye2 {
+            position: absolute; top: 14px; width: 5px; height: 5px;
+            background: #0C0C24; border-radius: 50%;
+        }
+        #mochi .eye1 { left: 8px; }
+        #mochi .eye2 { right: 8px; }
+        #mochi .ear1, #mochi .ear2 {
+            position: absolute; top: -6px; width: 8px; height: 10px;
+            background: #FFFFFF; border-radius: 4px 4px 0 0;
+        }
+        #mochi .ear1 { left: 6px; }
+        #mochi .ear2 { right: 6px; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
         }
         #overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.9); display: flex; flex-direction: column;
-            justify-content: center; align-items: center; color: #0f0;
+            background: rgba(12,12,36,0.95); display: flex; flex-direction: column;
+            justify-content: center; align-items: center; color: #58D8D8;
             text-align: center; z-index: 100;
         }
         #overlay h1 {
-            font-size: 48px; margin-bottom: 20px;
-            text-shadow: 0 0 20px #0f0, 0 0 40px #0f0;
+            font-size: 42px; margin-bottom: 10px; color: #58D8D8;
+            text-shadow: 0 0 20px #58D8D8, 0 0 40px #58D8D8;
             animation: glow 2s ease-in-out infinite alternate;
         }
+        #overlay h2 {
+            font-size: 20px; color: #B02A2A; margin-bottom: 20px;
+            text-shadow: 0 0 10px #B02A2A; letter-spacing: 4px;
+        }
         @keyframes glow {
-            from { text-shadow: 0 0 20px #0f0, 0 0 40px #0f0; }
-            to { text-shadow: 0 0 30px #0f0, 0 0 60px #0f0, 0 0 80px #0f0; }
+            from { text-shadow: 0 0 20px #58D8D8, 0 0 40px #58D8D8; }
+            to { text-shadow: 0 0 30px #88E8E8, 0 0 60px #58D8D8, 0 0 80px #58D8D8; }
         }
-        #overlay p { font-size: 18px; margin: 10px; color: #0a0; }
+        #overlay p { font-size: 16px; margin: 8px; color: #E8A85C; }
+        #overlay .char {
+            font-size: 13px; color: #8888AA; margin: 15px; line-height: 1.6;
+            max-width: 600px;
+        }
+        #overlay .char b { color: #58D8D8; }
+        #overlay .char .red { color: #B02A2A; }
+        #overlay .char .white { color: #FFFFFF; }
+        #overlay .char .violet { color: #7B3FBF; }
         #overlay .start {
-            margin-top: 30px; padding: 15px 40px; border: 2px solid #0f0;
-            cursor: pointer; font-size: 20px; background: transparent; color: #0f0;
-            text-shadow: 0 0 10px #0f0;
+            margin-top: 25px; padding: 15px 40px; border: 2px solid #58D8D8;
+            cursor: pointer; font-size: 20px; background: transparent; color: #58D8D8;
+            text-shadow: 0 0 10px #58D8D8;
         }
-        #overlay .start:hover { background: #0f0; color: #000; }
-        #overlay .controls { margin-top: 30px; font-size: 14px; color: #0a0; line-height: 1.8; }
+        #overlay .start:hover { background: #58D8D8; color: #0C0C24; }
+        #overlay .controls { margin-top: 25px; font-size: 13px; color: #E8A85C; line-height: 1.8; }
         #overlay.hidden { display: none; }
         #damage {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(transparent 50%, rgba(255,0,0,0.5));
+            background: radial-gradient(transparent 50%, rgba(176,42,42,0.5));
             pointer-events: none; opacity: 0; transition: opacity 0.3s;
         }
         #rain { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -58,12 +100,27 @@
     <div id="hud"></div>
     <div id="trial"></div>
     <div id="crosshair">+</div>
+    <div id="mochi">
+        <div class="body">
+            <div class="ear1"></div>
+            <div class="ear2"></div>
+            <div class="mask"></div>
+            <div class="eye1"></div>
+            <div class="eye2"></div>
+        </div>
+    </div>
     <div id="damage"></div>
     <canvas id="rain"></canvas>
     <div id="overlay">
         <h1>THE LEGEND OF SILA</h1>
+        <h2>NEON SHINOBI</h2>
         <p>ONE BOY · FIVE TRIALS · NO SECOND CHANCES</p>
-        <p style="color:#f60; margin-top:20px;">"I am Sila. Remember the name."</p>
+        <p style="color:#B02A2A;">"I am Sila. Remember the name."</p>
+        <div class="char">
+            <b>SILA</b> — blond shinobi · <span class="red">crimson scarf</span> · gunmetal armor with cyan neon veins<br>
+            <span style="color:#58D8D8;">Tenrai</span> — thunder-forged katana, cyan edge · <span class="white">Mochi</span> — white spirit on his shoulder<br>
+            <span class="violet">KAGEN</span> — the violet shadow shinobi, hunter of the final trial
+        </div>
         <button class="start" onclick="startGame()">ENTER THE DOJO</button>
         <div class="controls">
             <p>WASD — Move &nbsp;|&nbsp; Mouse — Look &nbsp;|&nbsp; Click — Katana &nbsp;|&nbsp; Right-click — Shuriken</p>
@@ -72,6 +129,19 @@
     </div>
 
     <script>
+        // ===== PALETTE (locked from reference renders) =====
+        const PALETTE = {
+            navy: '#0C0C24',
+            cyan: '#58D8D8',
+            cyanLight: '#88E8E8',
+            azure: '#085898',
+            gold: '#E8A85C',
+            crimson: '#B02A2A',
+            crimsonDark: '#781818',
+            violet: '#7B3FBF',
+            white: '#FFFFFF'
+        };
+
         // ===== GAME STATE =====
         const canvas = document.getElementById('game');
         const ctx = canvas.getContext('2d');
@@ -112,14 +182,14 @@
                 dashTime: 0,
                 attacking: false,
                 attackTime: 0,
-                jumpCount: 0
+                jumpCount: 0,
+                combo: 0
             },
             keys: {},
             mouse: { down: false, rightDown: false },
             enemies: [],
             projectiles: [],
             shurikens: [],
-            blades: [],
             particles: [],
             rainDrops: [],
             trialState: {},
@@ -132,35 +202,35 @@
             {
                 name: "TRIAL I — HIGH GUARD",
                 subtitle: "A corridor of falling blades. Block, breathe, wait.",
-                color: "#f00",
+                color: PALETTE.crimson,
                 init: initTrial1,
                 update: updateTrial1
             },
             {
                 name: "TRIAL II — DIAGONAL ARC",
                 subtitle: "A bridge of hanging lanterns that cut on contact.",
-                color: "#f80",
+                color: PALETTE.gold,
                 init: initTrial2,
                 update: updateTrial2
             },
             {
                 name: "TRIAL III — SPIRAL SWEEP",
                 subtitle: "A rotating tower that turns your momentum against you.",
-                color: "#ff0",
+                color: PALETTE.azure,
                 init: initTrial3,
                 update: updateTrial3
             },
             {
                 name: "TRIAL IV — AERIAL TURN",
                 subtitle: "A vertical ascent with no floor and no handholds.",
-                color: "#0f0",
+                color: PALETTE.cyan,
                 init: initTrial4,
                 update: updateTrial4
             },
             {
                 name: "TRIAL V — FINAL STILLNESS",
-                subtitle: "The rival hunts by sound. Do nothing, perfectly.",
-                color: "#0ff",
+                subtitle: "Kagen hunts by sound. Do nothing, perfectly.",
+                color: PALETTE.violet,
                 init: initTrial5,
                 update: updateTrial5
             }
@@ -182,7 +252,7 @@
 
         function updateRain() {
             rctx.clearRect(0, 0, rainCanvas.width, rainCanvas.height);
-            rctx.strokeStyle = '#88aacc';
+            rctx.strokeStyle = '#3a4a6a';
             rctx.lineWidth = 1;
             for (const drop of game.rainDrops) {
                 rctx.globalAlpha = drop.opacity;
@@ -241,7 +311,7 @@
             if (game.player.attacking || game.player.attackTime > 0) return;
             game.player.attacking = true;
             game.player.attackTime = 0.3;
-            // Check for enemies in range
+            game.player.combo = (game.player.combo % 3) + 1;
             const range = 3;
             for (const enemy of game.enemies) {
                 const dx = enemy.x - game.player.x;
@@ -249,7 +319,6 @@
                 const dz = enemy.z - game.player.z;
                 const dist = Math.sqrt(dx*dx + dy*dy + dz*dz);
                 if (dist < range) {
-                    // Check if in front
                     const angle = Math.atan2(dx, dz);
                     let diff = angle - game.player.yaw;
                     while (diff > Math.PI) diff -= Math.PI * 2;
@@ -257,7 +326,7 @@
                     if (Math.abs(diff) < 1.2) {
                         enemy.health -= 50;
                         game.score += 100;
-                        spawnParticles(enemy.x, enemy.y, enemy.z, '#f00', 10);
+                        spawnParticles(enemy.x, enemy.y, enemy.z, PALETTE.cyan, 10);
                         if (enemy.health <= 0) {
                             enemy.dead = true;
                             game.score += 500;
@@ -316,14 +385,12 @@
             game.player.y = 1.7;
             game.player.z = 0;
             game.enemies = [];
-            showMessage("TRIAL I — HIGH GUARD", "Block the falling blades. Survive!");
+            showMessage("TRIAL I — HIGH GUARD", "Block the falling blades with Tenrai. Survive!");
         }
 
         function updateTrial1(dt) {
             const ts = game.trialState;
             ts.bladeTimer -= dt;
-            
-            // Spawn falling blades
             if (ts.bladeTimer <= 0) {
                 ts.bladeTimer = 0.5 + Math.random() * 0.5;
                 const side = Math.random() < 0.5 ? -1 : 1;
@@ -335,22 +402,17 @@
                     active: true
                 });
             }
-            
-            // Update blades
             for (const blade of ts.blades) {
                 blade.y += blade.vy * dt;
                 if (blade.y < 0) blade.active = false;
-                
-                // Check collision with player
                 const dx = blade.x - game.player.x;
                 const dy = blade.y - game.player.y;
                 const dz = blade.z - game.player.z;
                 if (dx*dx + dy*dy + dz*dz < 0.5 && blade.active) {
-                    // Check if blocking (attacking)
                     if (game.player.attacking && game.player.attackTime > 0.1) {
                         blade.active = false;
                         game.score += 50;
-                        spawnParticles(blade.x, blade.y, blade.z, '#ff0', 5);
+                        spawnParticles(blade.x, blade.y, blade.z, PALETTE.cyanLight, 5);
                     } else {
                         blade.active = false;
                         takeDamage(15);
@@ -358,8 +420,6 @@
                 }
             }
             ts.blades = ts.blades.filter(b => b.active && b.y > -1);
-            
-            // Check win condition
             ts.survived += dt;
             if (ts.survived >= ts.needed) {
                 nextTrial();
@@ -383,8 +443,6 @@
         function updateTrial2(dt) {
             const ts = game.trialState;
             ts.lanternTimer -= dt;
-            
-            // Spawn swinging lanterns
             if (ts.lanternTimer <= 0) {
                 ts.lanternTimer = 1 + Math.random();
                 ts.lanterns.push({
@@ -396,12 +454,9 @@
                     active: true
                 });
             }
-            
-            // Update lanterns
             for (const lantern of ts.lanterns) {
                 lantern.angle += lantern.speed * dt;
                 lantern.x += Math.cos(lantern.angle) * dt * 2;
-                
                 const dx = lantern.x - game.player.x;
                 const dy = lantern.y - game.player.y;
                 const dz = lantern.z - game.player.z;
@@ -411,11 +466,8 @@
                 }
             }
             ts.lanterns = ts.lanterns.filter(l => l.active);
-            
-            // Player moves forward automatically through the trial
             game.player.z -= dt * 2;
             ts.progressed = -game.player.z;
-            
             if (ts.progressed >= 25) {
                 nextTrial();
             }
@@ -449,15 +501,11 @@
             const ts = game.trialState;
             ts.rotation += dt * 0.5;
             ts.survived += dt;
-            
-            // Rotate platforms
             for (const p of ts.platforms) {
                 p.angle += dt * 0.5;
                 p.x = Math.cos(p.angle) * p.radius;
                 p.z = Math.sin(p.angle) * p.radius;
             }
-            
-            // Check if player is on a platform
             let onPlatform = false;
             for (const p of ts.platforms) {
                 const dx = game.player.x - p.x;
@@ -467,11 +515,9 @@
                     break;
                 }
             }
-            
             if (!onPlatform && game.player.y <= 1.7) {
                 takeDamage(10 * dt);
             }
-            
             if (ts.survived >= ts.needed) {
                 nextTrial();
             }
@@ -483,7 +529,6 @@
                 platforms: [],
                 currentPlatform: 0
             };
-            // Create ascending platforms
             for (let i = 0; i < 10; i++) {
                 game.trialState.platforms.push({
                     x: (Math.random() - 0.5) * 6,
@@ -500,14 +545,9 @@
         }
 
         function updateTrial4(dt) {
-            const ts = game.trialState;
-            
-            // Check if player reached the top
             if (game.player.y >= 18) {
                 nextTrial();
             }
-            
-            // Fall damage if player falls
             if (game.player.y < -5) {
                 takeDamage(50);
                 game.player.y = 1.7;
@@ -516,7 +556,7 @@
             }
         }
 
-        // ===== TRIAL 5: FINAL STILLNESS =====
+        // ===== TRIAL 5: FINAL STILLNESS (KAGEN) =====
         function initTrial5() {
             game.trialState = {
                 rivalX: 0,
@@ -529,32 +569,25 @@
             game.player.y = 1.7;
             game.player.z = 0;
             game.enemies = [];
-            showMessage("TRIAL V — FINAL STILLNESS", "The rival hunts by sound. DO NOT MOVE.");
+            showMessage("TRIAL V — FINAL STILLNESS", "Kagen hunts by sound. DO NOT MOVE.");
         }
 
         function updateTrial5(dt) {
             const ts = game.trialState;
-            
-            // Check if player is moving
             const isMoving = game.keys['KeyW'] || game.keys['KeyA'] || game.keys['KeyS'] || 
                              game.keys['KeyD'] || game.keys['Space'] || 
                              game.mouse.down || Math.abs(game.player.vx) > 0.1 ||
                              Math.abs(game.player.vz) > 0.1;
-            
             ts.moving = isMoving;
-            
             if (isMoving) {
                 ts.stillnessTime = 0;
-                // Rival attacks!
                 if (Math.random() < dt * 2) {
                     takeDamage(25);
-                    showMessage("THE RIVAL STRIKES!", "Be still. Be silent.");
+                    showMessage("KAGEN STRIKES!", "Be still. Be silent.");
                 }
             } else {
                 ts.stillnessTime += dt;
             }
-            
-            // Move rival closer when player moves
             if (isMoving) {
                 const dx = game.player.x - ts.rivalX;
                 const dz = game.player.z - ts.rivalZ;
@@ -564,7 +597,6 @@
                     ts.rivalZ += (dz / dist) * dt * 3;
                 }
             }
-            
             if (ts.stillnessTime >= ts.needed) {
                 winGame();
             }
@@ -590,11 +622,11 @@
             game.running = false;
             overlay.classList.remove('hidden');
             overlay.innerHTML = `
-                <h1 style="color:#f00; text-shadow: 0 0 20px #f00;">THE DOJO CLAIMS ANOTHER</h1>
-                <p style="color:#f60;">You fell at ${TRIALS[game.trial].name}</p>
+                <h1 style="color:#B02A2A; text-shadow: 0 0 20px #B02A2A;">THE DOJO CLAIMS ANOTHER</h1>
+                <p style="color:#E8A85C;">You fell at ${TRIALS[game.trial].name}</p>
                 <p>Score: ${game.score}</p>
-                <p style="margin-top:20px;">"Every legend starts with a boy nobody watched."</p>
-                <button class="start" onclick="location.reload()" style="border-color:#f00; color:#f00;">TRY AGAIN</button>
+                <p style="margin-top:20px; color:#8888AA;">"Every legend starts with a boy nobody watched."</p>
+                <button class="start" onclick="location.reload()" style="border-color:#B02A2A; color:#B02A2A;">TRY AGAIN</button>
             `;
             document.exitPointerLock();
         }
@@ -604,9 +636,9 @@
             overlay.classList.remove('hidden');
             overlay.innerHTML = `
                 <h1>THE NAME IS YOURS</h1>
-                <p style="color:#0f0; font-size:24px; margin-top:30px;">"I am Sila. Remember the name."</p>
-                <p style="margin-top:20px;">THE LEGEND OF SILA</p>
-                <p style="color:#0a0;">COURAGE · BALANCE · PEACE</p>
+                <p style="color:#58D8D8; font-size:24px; margin-top:30px; text-shadow: 0 0 15px #58D8D8;">"I am Sila. Remember the name."</p>
+                <p style="margin-top:20px;">THE LEGEND OF SILA: NEON SHINOBI</p>
+                <p style="color:#E8A85C;">COURAGE · BALANCE · PEACE</p>
                 <p style="margin-top:30px;">Final Score: ${game.score}</p>
                 <button class="start" onclick="location.reload()">PLAY AGAIN</button>
             `;
@@ -631,8 +663,6 @@
             const p = game.player;
             const speed = 5;
             const dashSpeed = 15;
-            
-            // Dash
             if (game.keys['ShiftLeft'] && p.dashTime <= 0) {
                 p.dashing = true;
                 p.dashTime = 0.3;
@@ -641,21 +671,16 @@
                 p.dashTime -= dt;
                 if (p.dashTime <= 0) p.dashing = false;
             }
-            
             const moveSpeed = p.dashing ? dashSpeed : speed;
-            
-            // Movement
             let moveX = 0, moveZ = 0;
             if (game.keys['KeyW']) moveZ += 1;
             if (game.keys['KeyS']) moveZ -= 1;
             if (game.keys['KeyA']) moveX -= 1;
             if (game.keys['KeyD']) moveX += 1;
-            
             if (moveX !== 0 || moveZ !== 0) {
                 const len = Math.sqrt(moveX*moveX + moveZ*moveZ);
                 moveX /= len;
                 moveZ /= len;
-                
                 const cos = Math.cos(p.yaw);
                 const sin = Math.sin(p.yaw);
                 p.vx = (moveX * cos - moveZ * sin) * moveSpeed;
@@ -664,31 +689,21 @@
                 p.vx *= 0.8;
                 p.vz *= 0.8;
             }
-            
-            // Jump
             if (game.keys['Space'] && p.onGround) {
                 p.vy = 8;
                 p.onGround = false;
                 p.jumpCount++;
             }
-            
-            // Gravity
             p.vy -= 20 * dt;
-            
-            // Apply movement
             p.x += p.vx * dt;
             p.y += p.vy * dt;
             p.z += p.vz * dt;
-            
-            // Ground collision (simple)
             if (p.y <= 1.7) {
                 p.y = 1.7;
                 p.vy = 0;
                 p.onGround = true;
                 p.jumpCount = 0;
             }
-            
-            // Attack timer
             if (p.attackTime > 0) {
                 p.attackTime -= dt;
                 if (p.attackTime <= 0) p.attacking = false;
@@ -698,34 +713,24 @@
         // ===== RENDERING =====
         function render() {
             const p = game.player;
-            
-            // Clear with dark blue-black (night rain)
-            ctx.fillStyle = '#0a0a1a';
+            ctx.fillStyle = PALETTE.navy;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             
-            // Simple pseudo-3D projection
             const fov = 0.8;
             const projectPoint = (x, y, z) => {
                 const dx = x - p.x;
                 const dy = y - p.y;
                 const dz = z - p.z;
-                
-                // Rotate by yaw
                 const cos = Math.cos(-p.yaw);
                 const sin = Math.sin(-p.yaw);
                 const rx = dx * cos - dz * sin;
                 const rz = dx * sin + dz * cos;
-                
                 if (rz <= 0.1) return null;
-                
-                // Rotate by pitch
                 const cosP = Math.cos(-p.pitch);
                 const sinP = Math.sin(-p.pitch);
                 const ry = dy * cosP - rz * sinP;
                 const rz2 = dy * sinP + rz * cosP;
-                
                 if (rz2 <= 0.1) return null;
-                
                 const scale = fov / rz2;
                 return {
                     x: canvas.width / 2 + rx * scale * canvas.height / 2,
@@ -735,35 +740,29 @@
                 };
             };
             
-            // Draw trial-specific visuals
-            const trial = TRIALS[game.trial];
-            if (trial) {
-                trial.update && trial.update(0.016); // Render helpers
-            }
-            
-            // Draw blades (Trial 1)
+            // Draw blades (Trial 1) — crimson danger
             if (game.trial === 0 && game.trialState.blades) {
                 for (const blade of game.trialState.blades) {
                     const proj = projectPoint(blade.x, blade.y, blade.z);
                     if (proj) {
                         const size = 20 * proj.scale;
-                        ctx.fillStyle = '#f00';
-                        ctx.shadowColor = '#f00';
-                        ctx.shadowBlur = 10;
+                        ctx.fillStyle = PALETTE.crimson;
+                        ctx.shadowColor = PALETTE.crimson;
+                        ctx.shadowBlur = 12;
                         ctx.fillRect(proj.x - size/2, proj.y - size/2, size, size * 3);
                         ctx.shadowBlur = 0;
                     }
                 }
             }
             
-            // Draw lanterns (Trial 2)
+            // Draw lanterns (Trial 2) — lantern gold
             if (game.trial === 1 && game.trialState.lanterns) {
                 for (const lantern of game.trialState.lanterns) {
                     const proj = projectPoint(lantern.x, lantern.y, lantern.z);
                     if (proj) {
                         const size = 15 * proj.scale;
-                        ctx.fillStyle = '#f80';
-                        ctx.shadowColor = '#f80';
+                        ctx.fillStyle = PALETTE.gold;
+                        ctx.shadowColor = PALETTE.gold;
                         ctx.shadowBlur = 15;
                         ctx.beginPath();
                         ctx.arc(proj.x, proj.y, size, 0, Math.PI * 2);
@@ -773,14 +772,14 @@
                 }
             }
             
-            // Draw platforms (Trial 3)
+            // Draw platforms (Trial 3) — azure circuit blue
             if (game.trial === 2 && game.trialState.platforms) {
                 for (const plat of game.trialState.platforms) {
                     const proj = projectPoint(plat.x, plat.y, plat.z);
                     if (proj) {
                         const size = 30 * proj.scale;
-                        ctx.fillStyle = '#ff0';
-                        ctx.shadowColor = '#ff0';
+                        ctx.fillStyle = PALETTE.azure;
+                        ctx.shadowColor = PALETTE.azure;
                         ctx.shadowBlur = 10;
                         ctx.fillRect(proj.x - size/2, proj.y - 5, size, 10);
                         ctx.shadowBlur = 0;
@@ -788,14 +787,14 @@
                 }
             }
             
-            // Draw platforms (Trial 4)
+            // Draw platforms (Trial 4) — cyan
             if (game.trial === 3 && game.trialState.platforms) {
                 for (const plat of game.trialState.platforms) {
                     const proj = projectPoint(plat.x, plat.y, plat.z);
                     if (proj) {
                         const size = 40 * proj.scale;
-                        ctx.fillStyle = '#0f0';
-                        ctx.shadowColor = '#0f0';
+                        ctx.fillStyle = PALETTE.cyan;
+                        ctx.shadowColor = PALETTE.cyan;
                         ctx.shadowBlur = 10;
                         ctx.fillRect(proj.x - size/2, proj.y - 5, size, 10);
                         ctx.shadowBlur = 0;
@@ -803,45 +802,58 @@
                 }
             }
             
-            // Draw rival (Trial 5)
+            // Draw Kagen (Trial 5) — violet shadow shinobi
             if (game.trial === 4 && game.trialState.rivalX !== undefined) {
                 const proj = projectPoint(game.trialState.rivalX, 1.7, game.trialState.rivalZ);
                 if (proj) {
                     const size = 40 * proj.scale;
-                    ctx.fillStyle = '#000';
-                    ctx.strokeStyle = '#f00';
+                    ctx.fillStyle = '#0a0a14';
+                    ctx.strokeStyle = PALETTE.violet;
                     ctx.lineWidth = 2;
-                    ctx.shadowColor = '#f00';
-                    ctx.shadowBlur = 20;
+                    ctx.shadowColor = PALETTE.violet;
+                    ctx.shadowBlur = 25;
                     ctx.fillRect(proj.x - size/2, proj.y - size, size, size * 2);
                     ctx.strokeRect(proj.x - size/2, proj.y - size, size, size * 2);
                     ctx.shadowBlur = 0;
-                    // Glowing eyes
-                    ctx.fillStyle = '#f00';
-                    ctx.fillRect(proj.x - size/4, proj.y - size * 0.7, 5, 5);
-                    ctx.fillRect(proj.x + size/4 - 5, proj.y - size * 0.7, 5, 5);
+                    // Violet eye-glow
+                    ctx.fillStyle = PALETTE.violet;
+                    ctx.shadowColor = PALETTE.violet;
+                    ctx.shadowBlur = 10;
+                    ctx.fillRect(proj.x - size/4, proj.y - size * 0.7, 6, 6);
+                    ctx.fillRect(proj.x + size/4 - 6, proj.y - size * 0.7, 6, 6);
+                    ctx.shadowBlur = 0;
+                    // Violet scarf trail
+                    ctx.strokeStyle = PALETTE.violet;
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.moveTo(proj.x, proj.y - size * 0.5);
+                    ctx.quadraticCurveTo(proj.x + 20, proj.y - size * 0.3, proj.x + 10, proj.y);
+                    ctx.stroke();
                 }
             }
             
-            // Draw enemies
+            // Draw enemies — violet
             for (const enemy of game.enemies) {
                 if (enemy.dead) continue;
                 const proj = projectPoint(enemy.x, enemy.y, enemy.z);
                 if (proj) {
                     const size = 30 * proj.scale;
-                    ctx.fillStyle = '#f00';
+                    ctx.fillStyle = PALETTE.violet;
+                    ctx.shadowColor = PALETTE.violet;
+                    ctx.shadowBlur = 10;
                     ctx.fillRect(proj.x - size/2, proj.y - size, size, size * 2);
+                    ctx.shadowBlur = 0;
                 }
             }
             
-            // Draw shurikens
+            // Draw shurikens — cyan
             for (const s of game.shurikens) {
                 const proj = projectPoint(s.x, s.y, s.z);
                 if (proj) {
                     const size = 10 * proj.scale;
-                    ctx.fillStyle = '#0ff';
-                    ctx.shadowColor = '#0ff';
-                    ctx.shadowBlur = 5;
+                    ctx.fillStyle = PALETTE.cyanLight;
+                    ctx.shadowColor = PALETTE.cyan;
+                    ctx.shadowBlur = 8;
                     ctx.fillRect(proj.x - size/2, proj.y - size/2, size, size);
                     ctx.shadowBlur = 0;
                 }
@@ -859,18 +871,38 @@
                 }
             }
             
-            // Draw katana swing effect
+            // Tenrai katana swing — cyan gradient with white-hot core
             if (p.attacking && p.attackTime > 0) {
-                ctx.strokeStyle = '#0f0';
-                ctx.lineWidth = 3;
-                ctx.shadowColor = '#0f0';
-                ctx.shadowBlur = 15;
-                ctx.beginPath();
                 const progress = 1 - (p.attackTime / 0.3);
                 const angle = -Math.PI/4 + progress * Math.PI/2;
+                ctx.strokeStyle = PALETTE.cyan;
+                ctx.lineWidth = 4;
+                ctx.shadowColor = PALETTE.cyan;
+                ctx.shadowBlur = 20;
+                ctx.beginPath();
                 ctx.arc(canvas.width/2, canvas.height/2, 100, angle - 0.3, angle + 0.3);
                 ctx.stroke();
+                ctx.strokeStyle = PALETTE.white;
+                ctx.lineWidth = 1.5;
+                ctx.shadowColor = PALETTE.white;
+                ctx.shadowBlur = 10;
+                ctx.beginPath();
+                ctx.arc(canvas.width/2, canvas.height/2, 100, angle - 0.25, angle + 0.25);
+                ctx.stroke();
                 ctx.shadowBlur = 0;
+            }
+            
+            // Dash afterimage — cyan trail
+            if (p.dashing) {
+                ctx.strokeStyle = PALETTE.cyan;
+                ctx.globalAlpha = 0.3;
+                ctx.lineWidth = 2;
+                for (let i = 0; i < 3; i++) {
+                    ctx.beginPath();
+                    ctx.arc(canvas.width/2, canvas.height/2, 60 + i * 20, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+                ctx.globalAlpha = 1;
             }
             
             // Update HUD
@@ -879,38 +911,38 @@
                 SCORE: ${game.score}
             `;
             trialDiv.innerHTML = `
-                <div style="color:${trial.color}">${trial.name}</div>
-                <div style="font-size:12px; color:#888;">${trial.subtitle}</div>
+                <div style="color:${TRIALS[game.trial].color}">${TRIALS[game.trial].name}</div>
+                <div style="font-size:12px; color:#8888AA;">${TRIALS[game.trial].subtitle}</div>
             `;
             
             // Message
             if (game.messageTime > 0) {
-                ctx.fillStyle = 'rgba(0,0,0,0.7)';
+                ctx.fillStyle = 'rgba(12,12,36,0.85)';
                 ctx.fillRect(canvas.width/2 - 300, canvas.height/2 - 80, 600, 120);
-                ctx.strokeStyle = trial.color;
+                ctx.strokeStyle = TRIALS[game.trial].color;
                 ctx.lineWidth = 2;
+                ctx.shadowColor = TRIALS[game.trial].color;
+                ctx.shadowBlur = 10;
                 ctx.strokeRect(canvas.width/2 - 300, canvas.height/2 - 80, 600, 120);
-                ctx.fillStyle = trial.color;
+                ctx.shadowBlur = 0;
+                ctx.fillStyle = TRIALS[game.trial].color;
                 ctx.font = 'bold 24px Courier New';
                 ctx.textAlign = 'center';
                 const lines = game.message.split('\n');
                 ctx.fillText(lines[0], canvas.width/2, canvas.height/2 - 30);
                 ctx.font = '16px Courier New';
-                ctx.fillStyle = '#fff';
+                ctx.fillStyle = '#E8A85C';
                 ctx.fillText(lines[1] || '', canvas.width/2, canvas.height/2 + 10);
             }
         }
 
         // ===== UPDATE PROJECTILES =====
         function updateProjectiles(dt) {
-            // Shurikens
             for (const s of game.shurikens) {
                 s.x += s.vx * dt;
                 s.y += s.vy * dt;
                 s.z += s.vz * dt;
                 s.life -= dt;
-                
-                // Check enemy hits
                 for (const enemy of game.enemies) {
                     if (enemy.dead) continue;
                     const dx = s.x - enemy.x;
@@ -927,8 +959,6 @@
                 }
             }
             game.shurikens = game.shurikens.filter(s => s.life > 0);
-            
-            // Particles
             for (const p of game.particles) {
                 p.x += p.vx * dt;
                 p.y += p.vy * dt;
@@ -942,34 +972,26 @@
         // ===== MAIN LOOP =====
         function gameLoop(currentTime) {
             if (!game.running) return;
-            
             const dt = Math.min((currentTime - game.lastTime) / 1000, 0.1);
             game.lastTime = currentTime;
             game.time += dt;
-            
             if (!game.paused) {
                 updatePlayer(dt);
                 updateProjectiles(dt);
                 updateRain();
-                
                 const trial = TRIALS[game.trial];
                 if (trial && trial.update) {
                     trial.update(dt);
                 }
-                
                 if (game.messageTime > 0) {
                     game.messageTime -= dt;
                 }
             }
-            
             render();
             requestAnimationFrame(gameLoop);
         }
 
-        // Start rain on load
         initRain();
-        
-        // Update rain even when not playing
         setInterval(() => {
             if (!game.running) updateRain();
         }, 50);
