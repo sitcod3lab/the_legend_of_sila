@@ -1,66 +1,64 @@
-# THE LEGEND OF SILA: NEON SHINOBI
+# KAGE: Ashes of the Storm
 
-A first-person ninja game anchored on the locked character **Sila**.
+A production-ready 2D silhouette action-platformer with RPG progression, built in Unity 6.3 LTS.
 
-> "I am Sila. Remember the name."
+> **Working title — flag for trademark clearance.**
 
-## The Character (locked)
+## Quickstart (15 minutes to play Level 1)
 
-**Sila** — blond shinobi, young teen. Gunmetal-blue lacquered armor with cyan neon vein accents, crimson-red tattered scarf (his mother's keepsake), armored gauntlets. Carries **Tenrai**, the thunder-forged katana with a glowing cyan edge. A white spirit, **Mochi**, perches on his shoulder.
+1. Install [Unity 6.3 LTS](https://unity.com/releases/editor/whats-new/6003) (6000.3.x)
+2. Clone this repo
+3. Open the folder as a Unity project
+4. Wait for package restore
+5. Open `Assets/_Project/Scenes/Boot.unity`
+6. Press Play → Main Menu → Map Select → Level 1
 
-**Kagen** — the violet shadow shinobi. Sila's dark mirror: long black hair, violet scarf, violet eye-glow. Hunter of the final trial.
+See [FIRST_RUN.md](FIRST_RUN.md) for the detailed checklist.
 
-## Palette (sampled from reference renders)
+## Tech Stack
 
-| Slot | Color | Hex |
-|------|-------|-----|
-| Night-navy base | Background | `#0C0C24` |
-| Cyan blade | Player VFX | `#58D8D8` → `#88E8E8` |
-| Azure circuit | Trial III | `#085898` |
-| Lantern gold | Trial II / rewards | `#E8A85C` |
-| Scarf crimson | Danger / Trial I | `#B02A2A` |
-| Shadow violet | Enemy / Kagen | `#7B3FBF` |
-| Spirit white | Mochi / safe | `#FFFFFF` |
+- **Engine:** Unity 6.3 LTS (6000.3.x), 2D URP
+- **Language:** C# (file-scoped namespaces)
+- **Input:** Unity Input System (touch + keyboard + gamepad)
+- **Camera:** Cinemachine 2D
+- **UI:** Unity UI + TextMeshPro
+- **Save:** Versioned JSON at `Application.persistentDataPath`
+- **CI:** GameCI (GitHub Actions)
 
-**Semantic rule: cyan = player, violet = enemy, gold = reward, crimson = danger, white = Mochi/safe.**
+## Platform Targets
 
-## The Five Trials
+| Platform | Status | Notes |
+|----------|--------|-------|
+| Android | Primary | minSdk 24, targetSdk 36+, IL2CPP/ARM64 |
+| iOS | Secondary | TestFlight appendix in release runbook |
+| Windows | Demo | Standalone build |
+| WebGL | Demo | Experimental |
 
-| Trial | Form | The Obstacle |
-|-------|------|--------------|
-| I | High Guard | A corridor of falling blades — block with Tenrai, breathe, wait |
-| II | Diagonal Arc | A bridge of hanging lanterns that cut on contact |
-| III | Spiral Sweep | A rotating tower that turns your momentum against you |
-| IV | Aerial Turn | A vertical ascent with no floor and no handholds |
-| V | Final Stillness | Kagen hunts by sound — do nothing, perfectly |
+## Content Scope
 
-**The thesis: He wins by stillness, not by strength.**
+- 3 chapters × 15 levels = 45 levels + 3 bosses
+- 6 enemy archetypes
+- 12 trap types (4 classes)
+- 12-node skill tree (3 branches)
+- 6 artifacts, 6 costumes
+- Offline-first, single-player
 
-## Controls
+## Documentation
 
-- **WASD** — Move
-- **Mouse** — Look around
-- **Left Click** — Tenrai katana slash (also blocks blades!)
-- **Right Click** — Throw shuriken
-- **Shift** — Dash (cyan afterimage)
-- **Space** — Jump
-- **ESC** — Pause
+All design docs live in [/Docs](Docs/):
 
-## Run Locally
+- [PROJECT_CHARTER.md](Docs/PROJECT_CHARTER.md) — Scope contract + legal guardrail
+- [GAMEPLAY_SPEC.md](Docs/GAMEPLAY_SPEC.md) — FSM, tuning, state diagrams
+- [TECH_ARCHITECTURE.md](Docs/TECH_ARCHITECTURE.md) — Patterns + ADRs
+- [PROGRESSION_ECONOMY.md](Docs/PROGRESSION_ECONOMY.md) — Currencies + skill tree
+- [BUILD_PLAN.md](Docs/BUILD_PLAN.md) — Phase-by-phase walkthrough
 
-```bash
-python3 -m http.server 8000
-```
+## License
 
-Then open http://localhost:8000
+- Code: MIT
+- Placeholder assets: CC0
+- See [LICENSE](LICENSE) for details.
 
-## Live Preview
+## Legal Guardrail
 
-https://sitcod3lab.github.io/the_legend_of_sila/
-
-## Tech
-
-- Pure HTML5 Canvas + JavaScript
-- No dependencies
-- Pseudo-3D first-person projection
-- Procedural rain, neon dojo aesthetic
+This project is benchmarked against Ninja Arashi (Black Panther). Mechanics and genre are fair game; expression is not. No ripped assets, names, characters, story, level layouts, UI art, or audio from any reference. All code is original. All placeholder assets are procedurally generated or CC0. See [PROJECT_CHARTER.md](Docs/PROJECT_CHARTER.md#legal-guardrail) for the IP-clearance checklist.
